@@ -62,10 +62,8 @@ def send_rpc_to_data_node(rpc_message):
 # --- API Endpoints (Updated with Caching Logic) ---
 
 @app.route('/add_account', methods=['POST'])
-def add_account():
+def add_accounts():
     print(f"\n--- AppNode-{app.port}: Received request for /add_account ---")
-    if not request.is_json:
-        return jsonify({"error": "Request must be JSON"}), 400
     
     payload = request.get_json()
     print(f"[*] AppNode-{app.port}: Payload: {payload}")
@@ -78,7 +76,7 @@ def add_account():
         print("[*] Cache Invalidation: Deleting 'all_patients' key.")
         redis_client.delete("all_patients")
 
-    status_code = rpc_response.get('code', 500)
+    
     return jsonify(rpc_response), status_code
 
 @app.route('/get_data/<string:username>', methods=['GET'])
