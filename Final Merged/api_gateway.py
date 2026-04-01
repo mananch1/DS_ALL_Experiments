@@ -32,8 +32,8 @@ def proxy_request(path):
     target_node_url = next(app_node_cycler)
     
     # Construct the full URL for the target service.
-    url = f"{target_node_url}/{path}"
-    
+    url = f"{target_node_u"
+    # broke the url
     print(f"API Gateway forwarding request for '{path}' to {target_node_url}")
 
     try:
