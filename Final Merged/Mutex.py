@@ -30,9 +30,9 @@ class RicAgra:
         server_socket.listen(1)
         while True:
             # Accept client connection
-            conn,addr = server_socket.accept()
+            conn,address = server_socket.accept()
             
-            addr = conn.getsockname()
+            address = conn.getsockname()
             
             data = conn.recv(1024)  # 1024 bytes at a time
             conn.close()
@@ -47,7 +47,7 @@ class RicAgra:
 
                 if request.startswith("REQ"):
                     a = request.split("#")
-                    addr = ['localhost',int(a[2])]
+                    address = ['localhost',int(a[2])]
                     
                     # Extract numbers from the request
                     if(self.IN_FLAG):
